@@ -1,0 +1,230 @@
+
+:root {
+  --card-w: 46%;
+  --card-h: 300px;
+  --card-step: 109%;
+  --card-scale-1: 0.9;
+  --card-scale-2: 0.82;
+}
+
+.carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 880px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.carousel-viewport {
+  position: relative;
+  height: calc(var(--card-h) + 40px);
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.carousel-viewport[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.carousel-viewport:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.carousel-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 20px;
+  height: var(--card-h);
+  transition: transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.carousel-track.is-dragging {
+  transition: none;
+}
+
+.carousel-slide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--card-w);
+  height: 100%;
+  opacity: var(--slide-opacity, 1);
+  transform: translateX(calc(-50% + var(--offset) * var(--card-step)))
+    scale(var(--scale, 1));
+  transition: transform 450ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 450ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.carousel-slide:not(.is-active) {
+  pointer-events: none;
+}
+
+/* Slide depth */
+.carousel-slide[data-distance='0'] {
+  --scale: 1;
+  --slide-opacity: 1;
+}
+
+.carousel-slide[data-distance='1'] {
+  --scale: var(--card-scale-1);
+  --slide-opacity: 0.7;
+}
+
+.carousel-slide[data-distance='2'] {
+  --scale: var(--card-scale-2);
+  --slide-opacity: 0.35;
+}
+
+.carousel-slide[data-distance='3'] {
+  --scale: var(--card-scale-2);
+  --slide-opacity: 0;
+}
+
+.carousel-track.is-static,
+.carousel-track.is-static .carousel-slide {
+  transition: none;
+}
+
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.carousel-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition),
+    color var(--transition);
+}
+
+.carousel-btn:hover {
+  background: #f5f5f5;
+  border-color: #d1d5db;
+  color: var(--text);
+}
+
+.carousel-btn:active {
+  transform: scale(0.97);
+}
+
+.carousel-counter {
+  min-width: 78px;
+  text-align: center;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.carousel-counter__current {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.carousel-counter__sep {
+  margin: 0 6px;
+  color: var(--text-faint);
+}
+
+.carousel-hint {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+
+
+.carousel--empty {
+  min-height: calc(var(--card-h) + 40px);
+  display: grid;
+  place-items: center;
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  background: #fff;
+}
+
+.empty-state__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  color: var(--text-muted);
+  background: #f5f5f5;
+  border-radius: 6px;
+}
+
+.empty-state h3 {
+  font-size: 17px;
+  color: var(--text);
+}
+
+.empty-state p {
+  font-size: 14px;
+  max-width: 34ch;
+}
+
+
+@media (max-width: 1024px) {
+  :root {
+    --card-w: 62%;
+    --card-step: 108%;
+    --card-scale-1: 0.92;
+    --card-scale-2: 0.86;
+  }
+
+  .carousel {
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --card-w: 80%;
+    --card-h: 310px;
+    --card-step: 105%;
+    --card-scale-1: 0.94;
+    --card-scale-2: 0.9;
+  }
+
+  .carousel {
+    max-width: none;
+  }
+
+  .carousel-slide[data-distance='2'] {
+    --slide-opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track,
+  .carousel-slide {
+    transition: none !important;
+  }
+}
